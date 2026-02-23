@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Bir Sorum Var</title>
+    <style>
+        body {
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 2;
+        }
+
+        button {
+            padding: 14px 28px;
+            font-size: 20px;
+            margin: 10px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        #hayir {
+            position: absolute;
+        }
+
+        /* Arka plan foto */
+        .background {
+            position: fixed;
+            inset: 0;
+            background: url("arka.jpg") center/cover no-repeat;
+            opacity: 0.6;
+            display: none;
+            z-index: 1;
+        }
+
+        #mesaj {
+            font-size: 32px;
+            color: white;
+            display: none;
+            margin-top: 20px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+        }
+    </style>
+</head>
+<body>
+
+<div class="background" id="bg"></div>
+
+<div class="container">
+    <h1 id="soru">Taha’yı seviyor musun?</h1>
+    <button onclick="evetTiklandi()">Evet</button>
+    <button id="hayir" onmouseover="kac()">Hayır</button>
+
+    <div id="mesaj">Taha da seni seviyor ❤️</div>
+</div>
+
+<script>
+    function kac() {
+        const x = Math.random() * (window.innerWidth - 120);
+        const y = Math.random() * (window.innerHeight - 60);
+
+        const hayir = document.getElementById("hayir");
+        hayir.style.left = x + "px";
+        hayir.style.top = y + "px";
+    }
+
+    function evetTiklandi() {
+        document.getElementById("soru").style.display = "none";
+        document.querySelectorAll("button").forEach(btn => btn.style.display = "none");
+        document.getElementById("bg").style.display = "block";
+        document.getElementById("mesaj").style.display = "block";
+    }
+</script>
+
+</body>
+</html> 
